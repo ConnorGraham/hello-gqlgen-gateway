@@ -1,0 +1,49 @@
+# GraphQL Gateway Schema
+# This service aggregates data from hello-gqlgen and adds additional functionality
+
+type Query {
+  # Proxied from hello-gqlgen service
+  hello(name: String): String!
+
+  # Proxied from hello-gqlgen service
+  user(id: ID!): User
+
+  # Proxied from hello-gqlgen service
+  users: [User!]!
+
+  # New: Get enriched user with greeting
+  enrichedUser(id: ID!): EnrichedUser
+
+  # New: Gateway health check
+  health: HealthStatus!
+}
+
+type Mutation {
+  # Proxied from hello-gqlgen service
+  createUser(input: NewUser!): User!
+}
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+}
+
+# New type that combines user data with greeting
+type EnrichedUser {
+  user: User!
+  greeting: String!
+  source: String!
+}
+
+# Gateway health information
+type HealthStatus {
+  status: String!
+  upstreamService: String!
+  upstreamHealthy: Boolean!
+}
+
+input NewUser {
+  name: String!
+  email: String!
+}
